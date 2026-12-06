@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Sk Md Mobinul Islam — Software Engineer specializing in Distributed Systems, Full-Stack Architecture, Cloud-Native Infrastructure, and AI-Enabled Products." />
+  <title>Sk Md Mobinul Islam | Systems Architect & Full-Stack Engineer</title>
+
+  <!-- Telegram WebApp SDK for Telegram Serverless Mini App integration -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090B',
+            surface: '#141417',
+            borderSubtle: '#27272A',
+            textPrimary: '#F4F4F5',
+            textMuted: '#A1A1AA',
+            skyAccent: '#38BDF8',
+            emeraldAccent: '#10B981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       CORE SYSTEMS ARCHITECT STYLING & ANIMATIONS
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #09090B;
+      --bg-surface: #141417;
+      --border-subtle: #27272A;
+      --accent-sky: #38BDF8;
+      --accent-emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F4F4F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle grid overlay */
+    .bg-grid-pattern {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(39, 39, 42, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 39, 42, 0.25) 1px, transparent 1px);
+    }
+
+    /* Interactive Distributed Nodes Canvas */
+    #networkCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    /* Glassmorphic sticky nav */
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(39, 39, 42, 0.85);
+    }
+
+    /* Linear-Style Cursor Spotlight Cards */
+    .spotlight-card {
+      position: relative;
+      background-color: #141417;
+      border: 1px solid #27272A;
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, -500px) var(--mouse-y, -500px),
+        rgba(56, 189, 248, 0.13),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Emerald pulse status dot */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    .status-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #10B981;
+      animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Terminal blink cursor */
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3F3F46;
+    }
+
+    /* Highlight ring when audience mode focuses a section */
+    .audience-highlight {
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 0 40px -10px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-textPrimary selection:bg-skyAccent/30 selection:text-skyAccent">
+
+  <!-- Interactive Distributed-Nodes Background Canvas -->
+  <canvas id="networkCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle radial top glow -->
+  <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-skyAccent/10 blur-[130px] rounded-full pointer-events-none z-0"></div>
+
+  <!-- ======================================================================
+       STICKY GLASSMORPHIC NAVBAR WITH HYBRID AUDIENCE SWITCHER
+       ====================================================================== -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Handle -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-8 h-8 rounded-lg bg-surface border border-borderSubtle flex items-center justify-center font-mono text-xs font-bold text-skyAccent group-hover:border-skyAccent/60 transition-colors">
+          MI
+        </div>
+        <div class="hidden sm:flex flex-col">
+          <span class="text-sm font-semibold tracking-tight text-textPrimary leading-none">Sk Md Mobinul Islam</span>
+          <span class="font-mono text-[10px] text-textMuted mt-0.5">sys.architect // v2.6</span>
+        </div>
+      </a>
+
+      <!-- Hybrid Audience Mode Switcher -->
+      <div class="flex items-center bg-surface border border-borderSubtle rounded-xl p-1" role="tablist" aria-label="Audience View Mode">
+        <button id="modeRecruiterBtn" onclick="setAudienceMode('recruiter')" role="tab" aria-selected="true"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 bg-skyAccent/15 text-skyAccent border border-skyAccent/30">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+          <span>Recruiter</span>
+        </button>
+        <button id="modeClientBtn" onclick="setAudienceMode('client')" role="tab" aria-selected="false"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 text-textMuted hover:text-textPrimary border border-transparent">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Freelance Client</span>
+        </button>
+      </div>
+
+      <!-- Desktop Nav Links & Quick Telegram CTA -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <nav class="hidden md:flex items-center gap-5 text-xs font-medium text-textMuted">
+          <a href="#projects" class="hover:text-textPrimary transition-colors">Projects</a>
+          <a href="#experience" class="hover:text-textPrimary transition-colors">Experience</a>
+          <a href="#services" class="hover:text-textPrimary transition-colors">Services</a>
+          <a href="#stack" class="hover:text-textPrimary transition-colors">Stack</a>
+        </nav>
+        <button onclick="openTelegram()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-skyAccent text-obsidian font-semibold text-xs hover:bg-sky-300 transition-all shadow-lg shadow-skyAccent/20">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Telegram</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN CONTENT WRAPPER
+       ====================================================================== -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-20 space-y-24">
+
+    <!-- ====================================================================
+         1. HERO SECTION + INTERACTIVE LIVE TERMINAL
+         ==================================================================== -->
+    <section class="pt-4 sm:pt-8">
+      <!-- Dynamic Audience Focus Banner -->
+      <div id="audienceBanner" class="mb-6 inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface/90 border border-borderSubtle text-xs font-mono text-textMuted transition-all">
+        <span class="relative flex h-2.5 w-2.5 status-pulse">
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldAccent"></span>
+        </span>
+        <span id="audienceBannerText" class="text-textPrimary">Available for Senior/SDE-2 Roles &amp; Select Freelance Projects</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3">
+            <p class="font-mono text-xs sm:text-sm text-skyAccent tracking-wider uppercase">
+              // Software Engineer &mdash; Kolkata, West Bengal, India
+            </p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-textPrimary leading-[1.12]">
+              Sk Md Mobinul Islam
+              <span class="block text-2xl sm:text-4xl mt-2 text-transparent bg-clip-text bg-gradient-to-r from-skyAccent via-cyan-300 to-emeraldAccent">Distributed Systems, Full-Stack &amp; AI Products.</span>
+            </h1>
+            <p id="heroSubcopy" class="text-sm sm:text-base text-textMuted leading-relaxed max-w-2xl">
+              Software Engineer with <span class="text-textPrimary font-medium">3+ years</span> building fault-tolerant microservices, ACID-compliant multi-tenant storage, and responsive React/Next.js consoles. Proven track record scaling monoliths to CQRS/RabbitMQ architectures while sustaining <span class="text-emeraldAccent font-mono font-medium">99.95% uptime</span>.
+            </p>
+          </div>
+
+          <!-- Primary CTA Row -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="openTelegram()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-skyAccent text-obsidian font-semibold text-sm hover:bg-sky-300 transition-all shadow-lg shadow-skyAccent/25">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span id="heroPrimaryCta">Message on Telegram</span>
+            </button>
+            <a id="heroSecondaryCta" href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-surface border border-borderSubtle text-textPrimary font-medium text-sm hover:border-skyAccent/50 hover:bg-zinc-900 transition-all">
+              <i data-lucide="layers" class="w-4 h-4 text-skyAccent"></i>
+              <span>Explore Architecture</span>
+            </a>
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-surface/60 border border-borderSubtle text-textMuted hover:text-textPrimary hover:border-zinc-600 text-sm font-mono transition-all" title="Copy Email Address">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Copy Email</span>
+            </button>
+          </div>
+
+          <!-- Social & Profile Strip -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-textMuted font-mono">
+            <a href="https://github.com/Mobinul-Sekh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-skyAccent transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i> github.com/Mobinul-Sekh
+            </a>
+            <span class="text-borderSubtle">|</span>
+            <a href="https://linkedin.com/in/sk-md-mobinul-islam-97918419a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-skyAccent transition-colors">
+              <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+            </a>
+            <span class="text-borderSubtle">|</span>
+            <span class="inline-flex items-center gap-1.5 text-emeraldAccent">
+              <i data-lucide="activity" class="w-3.5 h-3.5"></i> 99.95% SLA
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Hero: Interactive Live Terminal Widget -->
+        <div class="lg:col-span-5">
+          <div class="spotlight-card shadow-2xl shadow-black/60">
+            <!-- Terminal Title Bar -->
+            <div class="flex items-center justify-between px-4 py-2.5 bg-zinc-950/90 border-b border-borderSubtle">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-[11px] text-textMuted">mobinul@cloud-prod: ~</span>
+              <span class="font-mono text-[10px] text-emeraldAccent flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldAccent"></span> SSH
+              </span>
+            </div>
+
+            <!-- Terminal Output Area -->
+            <div id="terminalOutput" class="p-4 h-60 overflow-y-auto font-mono text-xs space-y-2 text-zinc-300 bg-obsidian/70">
+              <div class="text-textMuted">Welcome to MobinulOS v2.6 (Linux x86_64)</div>
+              <div>Type a command or click a pill below. Try <span class="text-skyAccent">whoami</span> or <span class="text-emeraldAccent">metrics</span>.</div>
+            </div>
+
+            <!-- Interactive Command Input -->
+            <form id="terminalForm" class="flex items-center gap-2 px-4 py-2.5 bg-zinc-950/90 border-t border-borderSubtle font-mono text-xs">
+              <span class="text-emeraldAccent shrink-0">mobinul@cloud-prod:~$</span>
+              <input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="type 'help'..."
+                class="w-full bg-transparent text-textPrimary placeholder-zinc-600 focus:outline-none" />
+            </form>
+
+            <!-- Quick-Command Pills -->
+            <div class="px-3 py-2 bg-surface border-t border-borderSubtle flex flex-wrap gap-1.5">
+              <button type="button" onclick="runTerminalCmd('whoami')" class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-skyAccent/15 hover:text-skyAccent border border-borderSubtle text-[11px] font-mono text-textMuted transition-colors">whoami</button>
+              <button type="button" onclick="runTerminalCmd('metrics')" class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-emeraldAccent/15 hover:text-emeraldAccent border border-borderSubtle text-[11px] font-mono text-textMuted transition-colors">metrics</button>
+              <button type="button" onclick="runTerminalCmd('projects')" class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-skyAccent/15 hover:text-skyAccent border border-borderSubtle text-[11px] font-mono text-textMuted transition-colors">projects</button>
+              <button type="button" onclick="runTerminalCmd('stack')" class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-skyAccent/15 hover:text-skyAccent border border-borderSubtle text-[11px] font-mono text-textMuted transition-colors">stack</button>
+              <button type="button" onclick="runTerminalCmd('contact')" class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-skyAccent/15 hover:text-skyAccent border border-borderSubtle text-[11px] font-mono text-textMuted transition-colors">contact</button>
+              <button type="button" onclick="runTerminalCmd('clear')" class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-red-500/15 hover:text-red-400 border border-borderSubtle text-[11px] font-mono text-textMuted transition-colors">clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. ANIMATED BENTO-GRID IMPACT METRICS
+         ==================================================================== -->
+    <section id="metrics" class="reveal">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="font-mono text-xs text-skyAccent uppercase tracking-wider">// Telemetry &amp; Impact</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Production-Proven Metrics</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Metric 1 -->
+        <div class="spotlight-card p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-textMuted mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider">Experience</span>
+            <i data-lucide="terminal" class="w-4 h-4 text-skyAccent"></i>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold font-mono text-textPrimary">
+              <span class="count-up" data-target="3" data-suffix="+">0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-textMuted mt-1">Years Production Engineering</p>
+          </div>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="spotlight-card p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-textMuted mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider">Architecture</span>
+            <i data-lucide="zap" class="w-4 h-4 text-skyAccent"></i>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold font-mono text-skyAccent">
+              <span class="count-up" data-target="20" data-prefix="~" data-suffix="%">0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-textMuted mt-1">Throughput Boost (CQRS + RabbitMQ)</p>
+          </div>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="spotlight-card p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-textMuted mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider">Latency</span>
+            <i data-lucide="gauge" class="w-4 h-4 text-emeraldAccent"></i>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emeraldAccent">
+              &gt;2m &rarr; &lt;1s
+            </div>
+            <p class="text-xs sm:text-sm text-textMuted mt-1">Batch Processing Turnaround</p>
+          </div>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="spotlight-card p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-textMuted mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider">Reliability</span>
+            <span class="relative flex h-2.5 w-2.5 status-pulse">
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emeraldAccent"></span>
+            </span>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold font-mono text-emeraldAccent">
+              <span class="count-up" data-target="99.95" data-decimals="2" data-suffix="%">0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-textMuted mt-1">Uptime Sustained (AWS &amp; Docker)</p>
+          </div>
+        </div>
+
+        <!-- Metric 5 -->
+        <div class="spotlight-card p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-textMuted mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider">Frontend</span>
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-skyAccent"></i>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold font-mono text-textPrimary">
+              <span class="count-up" data-target="25" data-prefix="~" data-suffix="%">0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-textMuted mt-1">Faster UI Rendering (React / Next.js)</p>
+          </div>
+        </div>
+
+        <!-- Metric 6 -->
+        <div class="spotlight-card p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between text-textMuted mb-3">
+            <span class="font-mono text-[11px] uppercase tracking-wider">Algorithms</span>
+            <i data-lucide="code-2" class="w-4 h-4 text-skyAccent"></i>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold font-mono text-textPrimary">
+              <span class="count-up" data-target="500" data-suffix="+">0</span>
+            </div>
+            <p class="text-xs sm:text-sm text-textMuted mt-1">DSA Problems Solved (5★ HackerRank)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. INTERACTIVE PROJECT SHOWCASE + ARCHITECTURE MODAL
+         ==================================================================== -->
+    <section id="projects" class="reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs text-skyAccent uppercase tracking-wider">// Systems &amp; Products</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Featured Engineering Projects</h2>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div id="projectFilters" class="flex flex-wrap gap-2">
+          <button onclick="filterProjects('all')" data-filter="all" class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-skyAccent/15 text-skyAccent border border-skyAccent/40 transition-all">All</button>
+          <button onclick="filterProjects('distributed')" data-filter="distributed" class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">Distributed Systems</button>
+          <button onclick="filterProjects('ai-fullstack')" data-filter="ai-fullstack" class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">AI &amp; Full-Stack</button>
+          <button onclick="filterProjects('fintech-identity')" data-filter="fintech-identity" class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">FinTech &amp; Identity</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Project Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ====================================================================
+         4. INTERACTIVE EXPERIENCE TIMELINE
+         ==================================================================== -->
+    <section id="experience" class="reveal rounded-2xl p-1 transition-all duration-300">
+      <div class="mb-8">
+        <span class="font-mono text-xs text-skyAccent uppercase tracking-wider">// Career Trajectory</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Work Experience</h2>
+      </div>
+
+      <div class="relative border-l border-borderSubtle ml-3 space-y-8 pl-6 sm:pl-8">
+        <!-- Role 1 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-skyAccent ring-4 ring-obsidian"></span>
+          <div class="spotlight-card p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-textPrimary flex items-center gap-2 flex-wrap">
+                  <span>Software Engineer</span>
+                  <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30">Current</span>
+                </h3>
+                <a href="https://www.varatechnology.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-skyAccent hover:underline mt-0.5">
+                  Vara Infrovate Pvt. Ltd. <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <div class="font-mono text-xs text-textMuted sm:text-right">
+                <div class="text-textPrimary font-medium">07/2023 – Present</div>
+                <div>Kolkata, India</div>
+              </div>
+            </div>
+            <ul class="space-y-2 text-sm text-textMuted list-disc list-inside marker:text-skyAccent">
+              <li>Designed, built, and operated distributed microservices, REST APIs, and operational consoles using <span class="text-textPrimary font-medium">Go, Node.js (NestJS), Python (FastAPI), TypeScript, and React.js/Next.js</span>.</li>
+              <li>Spearheaded monolith-to-microservices migration via <span class="text-textPrimary font-medium">CQRS and RabbitMQ</span> (~20% throughput boost; slashed batch processing latency from &gt;2m to near-instant).</li>
+              <li>Architected multi-tenant <span class="text-textPrimary font-medium">PostgreSQL &amp; MongoDB</span> schemas enforcing strict ACID transactions, RBAC, OAuth 2.0/JWT, and Redis caching.</li>
+              <li>Sustained <span class="text-emeraldAccent font-mono font-medium">99.95% uptime</span> across AWS (EC2, S3, RDS, CloudWatch) &amp; Docker; led peer code reviews, TDD suites, and mentored junior engineers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-600 ring-4 ring-obsidian"></span>
+          <div class="spotlight-card p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-textPrimary">Software Developer Intern</h3>
+                <a href="https://www.varatechnology.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-skyAccent hover:underline mt-0.5">
+                  Vara Infrovate Pvt. Ltd. <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+              <div class="font-mono text-xs text-textMuted sm:text-right">
+                <div class="text-textPrimary font-medium">01/2023 – 07/2023</div>
+                <div>Kolkata, India</div>
+              </div>
+            </div>
+            <p class="text-sm text-textMuted">
+              Engineered scalable REST APIs and relational database models using <span class="text-textPrimary font-medium">TypeScript, Node.js, NestJS, and Prisma ORM</span>, standardizing API contracts via Swagger/OpenAPI.
+            </p>
+          </div>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="relative">
+          <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full bg-zinc-700 ring-4 ring-obsidian"></span>
+          <div class="spotlight-card p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-textPrimary">Full Stack Development Intern</h3>
+                <div class="text-sm font-medium text-textMuted mt-0.5">TwoWaits Technologies Pvt. Ltd.</div>
+              </div>
+              <div class="font-mono text-xs text-textMuted sm:text-right">
+                <div class="text-textPrimary font-medium">11/2021 – 12/2021</div>
+                <div>Remote</div>
+              </div>
+            </div>
+            <p class="text-sm text-textMuted">
+              Selected among <span class="text-textPrimary font-medium">10,000+ applicants</span> for an intensive engineering internship; built modular <span class="text-textPrimary font-medium">React.js &amp; Node.js</span> web modules ahead of schedule.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. FREELANCE & CONSULTING SERVICES (HYBRID SECTION)
+         ==================================================================== -->
+    <section id="services" class="reveal rounded-2xl p-1 transition-all duration-300">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div>
+          <span class="font-mono text-xs text-emeraldAccent uppercase tracking-wider">// Freelance &amp; Consulting</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">How I Can Help Your Team</h2>
+        </div>
+        <button onclick="openTelegram()" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-mono text-skyAccent hover:underline">
+          Discuss a project on Telegram <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="spotlight-card p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-skyAccent/10 border border-skyAccent/30 flex items-center justify-center text-skyAccent">
+            <i data-lucide="server" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-textPrimary">Backend &amp; Distributed Systems</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            High-throughput REST/RPC APIs, monolith-to-microservices migrations using CQRS &amp; RabbitMQ, and PostgreSQL/MongoDB performance tuning.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-skyAccent">
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">Go</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">Node.js / NestJS</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">RabbitMQ</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="spotlight-card p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emeraldAccent/10 border border-emeraldAccent/30 flex items-center justify-center text-emeraldAccent">
+            <i data-lucide="rocket" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-textPrimary">0 &rarr; 1 Full-Stack SaaS &amp; MVPs</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            End-to-end product engineering from architecture to launch—responsive React.js / Next.js dashboards backed by secure multi-tenant SaaS backends.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-emeraldAccent">
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">React.js</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">Next.js</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">TypeScript</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">Multi-Tenant</span>
+          </div>
+        </div>
+
+        <div class="spotlight-card p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-skyAccent/10 border border-skyAccent/30 flex items-center justify-center text-skyAccent">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-textPrimary">AI &amp; Automation Workflows</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Production LLM API integrations, automated OCR/NER document intelligence pipelines, and custom Python/FastAPI microservices with sub-second caching.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-skyAccent">
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">Python / FastAPI</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">LLM APIs</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">OCR / SpaCy</span>
+          </div>
+        </div>
+
+        <div class="spotlight-card p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emeraldAccent/10 border border-emeraldAccent/30 flex items-center justify-center text-emeraldAccent">
+            <i data-lucide="cloud" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-lg font-bold text-textPrimary">Cloud &amp; DevOps Infrastructure</h3>
+          <p class="text-sm text-textMuted leading-relaxed">
+            Containerized Docker deployments, AWS architecture (EC2, S3, RDS, CloudWatch), Linux server automation, and GitHub Actions CI/CD pipelines.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1 font-mono text-[11px] text-emeraldAccent">
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">Docker</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">AWS</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">Linux</span>
+            <span class="px-2 py-0.5 rounded bg-zinc-900 border border-borderSubtle">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. INTERACTIVE TECH STACK MATRIX
+         ==================================================================== -->
+    <section id="stack" class="reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="font-mono text-xs text-skyAccent uppercase tracking-wider">// Core Capabilities</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Interactive Tech Stack</h2>
+        </div>
+
+        <!-- Stack Category Filter Pills -->
+        <div id="stackFilters" class="flex flex-wrap gap-2">
+          <button onclick="filterStack('all')" data-stack="all" class="stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-skyAccent/15 text-skyAccent border border-skyAccent/40 transition-all">All</button>
+          <button onclick="filterStack('languages')" data-stack="languages" class="stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">Languages</button>
+          <button onclick="filterStack('backend')" data-stack="backend" class="stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">Backend &amp; Distributed</button>
+          <button onclick="filterStack('frontend')" data-stack="frontend" class="stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">Frontend</button>
+          <button onclick="filterStack('cloud')" data-stack="cloud" class="stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">Databases &amp; Cloud</button>
+          <button onclick="filterStack('ai')" data-stack="ai" class="stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all">AI &amp; Automation</button>
+        </div>
+      </div>
+
+      <div id="stackMatrix" class="spotlight-card p-6 flex flex-wrap gap-2.5"></div>
+    </section>
+
+    <!-- ====================================================================
+         7. EDUCATION & COMPETITIVE PROGRAMMING BAR
+         ==================================================================== -->
+    <section id="education" class="reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Education Card -->
+        <div class="lg:col-span-6 spotlight-card p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-skyAccent uppercase tracking-wider">// Education</span>
+            <h3 class="text-lg font-bold text-textPrimary mt-2">B.Tech in Computer Science &amp; Engineering</h3>
+            <a href="https://www.snuniv.ac.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm text-skyAccent hover:underline mt-1">
+              Sister Nivedita University, Kolkata <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <div class="flex items-center justify-between pt-5 mt-5 border-t border-borderSubtle font-mono text-xs text-textMuted">
+            <span>07/2019 – 07/2023</span>
+            <span class="px-2.5 py-1 rounded-md bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30 font-semibold">CGPA: 8.48 / 10</span>
+          </div>
+        </div>
+
+        <!-- Competitive Programming & Certs Card -->
+        <div class="lg:col-span-6 spotlight-card p-6 flex flex-col justify-between">
+          <div>
+            <span class="font-mono text-xs text-emeraldAccent uppercase tracking-wider">// Credentials &amp; DSA</span>
+            <h3 class="text-lg font-bold text-textPrimary mt-2">500+ DSA Problems &amp; 5★ HackerRank</h3>
+            <p class="text-sm text-textMuted mt-1">
+              Verified algorithmic depth in Problem Solving, SQL, and C++, plus certifications in Go, Python, Linux, and Distributed Systems.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-5 mt-5 border-t border-borderSubtle font-mono text-xs">
+            <a href="https://www.geeksforgeeks.org/profile/mobinulsheikh?tab=activity" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderSubtle hover:border-emeraldAccent/50 hover:text-emeraldAccent transition-colors">
+              GeeksforGeeks <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a href="https://leetcode.com/u/MobinulSheikh/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderSubtle hover:border-amber-400/50 hover:text-amber-300 transition-colors">
+              LeetCode <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a href="https://www.hackerrank.com/profile/mskmd06" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderSubtle hover:border-emeraldAccent/50 hover:text-emeraldAccent transition-colors">
+              HackerRank 5★ <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a href="https://drive.google.com/drive/folders/1OaPjrnG_uwEUH9iuaYHW2CgJMdVmfRkn?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 border border-borderSubtle hover:border-skyAccent/50 hover:text-skyAccent transition-colors">
+              Certifications <i data-lucide="award" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. CONTACT & CTA SECTION
+         ==================================================================== -->
+    <section id="contact" class="reveal">
+      <div class="spotlight-card p-8 sm:p-12 text-center relative overflow-hidden">
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldAccent/10 border border-emeraldAccent/30 font-mono text-xs text-emeraldAccent">
+            <span class="w-2 h-2 rounded-full bg-emeraldAccent"></span> Ready for new challenges
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-textPrimary">
+            Let's Build Something Resilient.
+          </h2>
+          <p class="text-sm sm:text-base text-textMuted">
+            Whether you're hiring for a Backend / Full-Stack engineering role or need a scalable distributed system or AI-powered SaaS built from scratch—reach out directly.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
+            <!-- Primary Telegram CTA -->
+            <button onclick="openTelegram()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-skyAccent text-obsidian font-bold text-sm hover:bg-sky-300 transition-all shadow-lg shadow-skyAccent/25">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Message on Telegram</span>
+            </button>
+
+            <!-- One-Click Copy Email -->
+            <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-zinc-900 border border-borderSubtle text-textPrimary font-mono text-xs sm:text-sm hover:border-skyAccent/50 transition-all">
+              <i data-lucide="mail" class="w-4 h-4 text-skyAccent"></i>
+              <span>skmdmobinulislam@gmail.com</span>
+              <i data-lucide="copy" class="w-3.5 h-3.5 text-textMuted ml-1"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-center gap-5 pt-4 text-xs font-mono text-textMuted">
+            <a href="https://github.com/Mobinul-Sekh" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-skyAccent transition-colors">
+              <i data-lucide="github" class="w-4 h-4"></i> GitHub
+            </a>
+            <a href="https://linkedin.com/in/sk-md-mobinul-islam-97918419a" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-skyAccent transition-colors">
+              <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-6 border-t border-borderSubtle flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-textMuted">
+      <div>&copy; <span id="year"></span> Sk Md Mobinul Islam. All rights reserved.</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="mailto:skmdmobinulislam@gmail.com" class="hover:text-skyAccent transition-colors">Email</a>
+        <a href="https://github.com/Mobinul-Sekh" target="_blank" rel="noopener noreferrer" class="hover:text-skyAccent transition-colors">GitHub</a>
+        <a href="https://linkedin.com/in/sk-md-mobinul-islam-97918419a" target="_blank" rel="noopener noreferrer" class="hover:text-skyAccent transition-colors">LinkedIn</a>
+        <button onclick="openTelegram()" class="text-skyAccent hover:underline">Telegram</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================================================================
+       ARCHITECTURE DETAIL MODAL (PROJECTS)
+       ====================================================================== -->
+  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-panel w-full max-w-2xl bg-surface border border-borderSubtle rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-borderSubtle bg-zinc-950/70">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-skyAccent"></span>
+          <h3 id="modalTitle" class="text-lg font-bold text-textPrimary">Project Title</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="p-1.5 rounded-lg text-textMuted hover:text-textPrimary hover:bg-zinc-800 transition-colors" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span id="modalCategory" class="px-2.5 py-1 rounded-md bg-skyAccent/15 text-skyAccent border border-skyAccent/30"></span>
+          <span id="modalTimeline" class="text-textMuted"></span>
+        </div>
+        <p id="modalSummary" class="text-sm text-zinc-300 leading-relaxed"></p>
+        <div class="p-4 rounded-xl bg-obsidian border border-borderSubtle space-y-2">
+          <div class="font-mono text-xs text-emeraldAccent uppercase tracking-wider flex items-center gap-1.5">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Architecture &amp; Engineering Highlights
+          </div>
+          <ul id="modalHighlights" class="space-y-1.5 text-xs sm:text-sm text-textMuted list-disc list-inside marker:text-skyAccent"></ul>
+        </div>
+        <div>
+          <div class="font-mono text-xs text-textMuted uppercase tracking-wider mb-2">Tech Stack</div>
+          <div id="modalStack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-borderSubtle bg-zinc-950/70 flex items-center justify-between gap-3">
+        <button onclick="closeProjectModal()" class="px-4 py-2 rounded-lg bg-zinc-900 border border-borderSubtle text-xs font-medium text-textMuted hover:text-textPrimary transition-colors">Close</button>
+        <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-skyAccent text-obsidian font-semibold text-xs hover:bg-sky-300 transition-colors">
+          Visit Live Platform <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST NOTIFICATION
+       ====================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-emeraldAccent/40 text-sm text-textPrimary shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emeraldAccent shrink-0"></i>
+    <span id="toastMsg" class="font-mono text-xs">Copied to clipboard!</span>
+  </div>
+
+  <!-- ======================================================================
+       JAVASCRIPT: TELEGRAM SDK, CANVAS, TERMINAL, FILTERS, MODALS, SPOTLIGHT
+       ====================================================================== -->
+  <script>
+    // ========================================================================
+    // 1. CONFIGURATION (Update your Telegram handle here)
+    // ========================================================================
+    const TELEGRAM_USERNAME = "SeMMl_rocks"; // <-- Replace with your actual Telegram @username (without @)
+    const CONTACT_EMAIL = "skmdmobinulislam@gmail.com";
+
+    // ========================================================================
+    // 2. TELEGRAM WEBAPP SDK INITIALIZATION
+    // ========================================================================
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor('#09090B');
+        if (tg.setBackgroundColor) tg.setBackgroundColor('#09090B');
+      } catch (e) {
+        console.warn('Telegram WebApp init warning:', e);
+      }
+    }
+
+    function triggerHaptic(type = 'light') {
+      if (tg && tg.HapticFeedback) {
+        try {
+          tg.HapticFeedback.impactOccurred(type);
+        } catch (e) {}
+      }
+    }
+
+    function openTelegram() {
+      triggerHaptic('medium');
+      const handle = TELEGRAM_USERNAME === "your_telegram_username" ? "" : TELEGRAM_USERNAME;
+      const url = handle ? `https://t.me/${handle}` : `https://t.me/`;
+      if (tg && tg.openTelegramLink && handle) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    // ========================================================================
+    // 3. DATA: PROJECTS & TECH STACK
+    // ========================================================================
+    const PROJECTS = [
+      {
+        id: 'certcheck',
+        title: 'CertCheck',
+        category: 'distributed',
+        categoryLabel: 'Distributed Systems',
+        timeline: '02/2024 – Present',
+        liveUrl: 'https://www.certcheck.in/',
+        summary: 'Multi-tenant B2B SaaS platform enabling organizations to issue and verify tamper-proof digital records in real time.',
+        highlights: [
+          'Led monolith-to-microservices migration using CQRS and RabbitMQ (~20% throughput boost).',
+          'Slashed bulk verification batch processing turnaround from >2 minutes to near-instant.',
+          'Engineered isolated multi-tenant PostgreSQL schemas with Hyperledger Fabric cryptographic anchoring on AWS.'
+        ],
+        stack: ['Go', 'NestJS', 'React / Next.js', 'RabbitMQ', 'CQRS', 'PostgreSQL', 'Hyperledger Fabric', 'AWS']
+      },
+      {
+        id: 'tubenxt',
+        title: 'TubeNXT (Tata Steel)',
+        category: 'distributed',
+        categoryLabel: 'Distributed Systems',
+        timeline: 'Production',
+        liveUrl: 'https://tubcorpprd.tatasteel.co.in:9001/tubenxt/',
+        summary: 'Industrial lifecycle traceability & single-pane-of-glass operations console built for Tata Steel to track manufacturing assets end-to-end.',
+        highlights: [
+          'Engineered high-concurrency backend microservices in Go (Gin) on containerized Linux.',
+          'Connected real-time telemetry and audit verification services to indexed PostgreSQL & Hyperledger Fabric stores.',
+          'Delivered responsive React.js operational dashboards for end-to-end supply chain supervision.'
+        ],
+        stack: ['Go (Gin)', 'React.js', 'PostgreSQL', 'Hyperledger Fabric', 'Docker', 'Linux']
+      },
+      {
+        id: 'ekyc',
+        title: 'E-KYC & VKYC Digital Identity Platform',
+        category: 'fintech-identity',
+        categoryLabel: 'FinTech & Identity',
+        timeline: '04/2024 – 06/2025',
+        liveUrl: '',
+        summary: 'Real-time digital KYC and Video KYC onboarding engine with automated PAN/Passport OCR/NER verification and immutable compliance audit logs.',
+        highlights: [
+          'Built real-time bidirectional Video KYC workflows powered by WebSockets and LiveKit.',
+          'Automated identity document extraction & validation using Python OCR/NER pipelines (Tesseract, PaddlePaddle, SpaCy).',
+          'Maintained tamper-evident compliance audit logs across distributed microservices.'
+        ],
+        stack: ['Go', 'Node.js', 'Python (OCR/NER)', 'Tesseract', 'SpaCy', 'WebSockets', 'LiveKit']
+      },
+      {
+        id: 'bondvue',
+        title: 'BondVue',
+        category: 'fintech-identity',
+        categoryLabel: 'FinTech & Identity',
+        timeline: '07/2023 – 07/2024',
+        liveUrl: '',
+        summary: 'Fixed-income bond & financial asset management platform for NSE/BSE listed bonds with strict ACID ledger reconciliation.',
+        highlights: [
+          'Architected secure digital instrument management for fixed-income bonds listed on NSE/BSE.',
+          'Enforced strict ACID transaction boundaries, ledger reconciliation, and audit-grade risk controls in PostgreSQL.'
+        ],
+        stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'REST APIs', 'Ethereum']
+      },
+      {
+        id: 'ingredient-safety',
+        title: 'Ingredient Safety & Health Intelligence',
+        category: 'ai-fullstack',
+        categoryLabel: 'AI & Full-Stack',
+        timeline: 'Product Build',
+        liveUrl: '',
+        summary: 'AI/LLM-powered evaluation service parsing product ingredients via OCR to deliver sub-second structured health risk assessments.',
+        highlights: [
+          'Built containerized Python (FastAPI) microservice integrating LLM APIs and PyTesseract OCR pipelines.',
+          'Implemented relational indexing (SQLAlchemy) and Redis caching on AWS for sub-second responses.'
+        ],
+        stack: ['Python (FastAPI)', 'React.js', 'SQLAlchemy', 'LLM APIs', 'PyTesseract', 'Redis', 'Docker', 'AWS']
+      },
+      {
+        id: 'job-saas',
+        title: 'AI Job Aggregator & Auto-Apply SaaS (PoC)',
+        category: 'ai-fullstack',
+        categoryLabel: 'AI & Full-Stack',
+        timeline: 'Active PoC',
+        liveUrl: '',
+        summary: 'End-to-end SaaS platform that aggregates job listings, computes resume-to-JD match scores, generates tailored resumes/cover letters, and automates applications.',
+        highlights: [
+          'Automated multi-platform job ingestion and structured skill-gap match scoring via LLM APIs.',
+          'Built dynamic ATS-friendly resume & cover letter generation pipeline with PostgreSQL persistence.'
+        ],
+        stack: ['Node.js', 'TypeScript', 'Python', 'LLM APIs', 'PostgreSQL']
+      },
+      {
+        id: 'whatsapp-analyzer',
+        title: 'WhatsApp Chat Analyzer',
+        category: 'ai-fullstack',
+        categoryLabel: 'AI & Full-Stack',
+        timeline: 'Analytics Engine',
+        liveUrl: '',
+        summary: 'High-speed log ingestion and interaction analytics engine with interactive time-series dashboards.',
+        highlights: [
+          'Engineered ETL & aggregation pipelines in Python (Pandas, NumPy) to parse large unstructured chat logs.',
+          'Built interactive React.js & Chart.js dashboards surfacing activity heatmaps and engagement metrics.'
+        ],
+        stack: ['Python (Pandas)', 'NumPy', 'React.js', 'Chart.js', 'REST APIs']
+      },
+      {
+        id: 'noteccess',
+        title: 'Noteccess & Dynamic Task Manager',
+        category: 'ai-fullstack',
+        categoryLabel: 'AI & Full-Stack',
+        timeline: 'Full-Stack App',
+        liveUrl: '',
+        summary: 'Full-stack productivity web application featuring modular REST APIs, MongoDB document persistence, and JWT authentication.',
+        highlights: [
+          'Developed responsive component-based React.js frontend with clean state management.',
+          'Built modular Node.js & Express.js REST backend with secure JWT session workflows.'
+        ],
+        stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT']
+      }
+    ];
+
+    const TECH_STACK = [
+      { name: 'Go (Golang / Gin)', cat: 'languages' },
+      { name: 'TypeScript', cat: 'languages' },
+      { name: 'JavaScript (ES6+)', cat: 'languages' },
+      { name: 'Python', cat: 'languages' },
+      { name: 'C++', cat: 'languages' },
+      { name: 'Core Java (8+)', cat: 'languages' },
+      { name: 'SQL', cat: 'languages' },
+      { name: 'Bash / Shell', cat: 'languages' },
+      { name: 'Node.js (NestJS / Express)', cat: 'backend' },
+      { name: 'FastAPI', cat: 'backend' },
+      { name: 'Microservices & CQRS', cat: 'backend' },
+      { name: 'RabbitMQ (Async / RPC)', cat: 'backend' },
+      { name: 'REST & OpenAPI', cat: 'backend' },
+      { name: 'WebSockets & LiveKit', cat: 'backend' },
+      { name: 'Spring Boot (Foundational)', cat: 'backend' },
+      { name: 'React.js', cat: 'frontend' },
+      { name: 'Next.js', cat: 'frontend' },
+      { name: 'Tailwind CSS', cat: 'frontend' },
+      { name: 'Chart.js / Recharts', cat: 'frontend' },
+      { name: 'PostgreSQL (ACID)', cat: 'cloud' },
+      { name: 'MongoDB', cat: 'cloud' },
+      { name: 'Redis', cat: 'cloud' },
+      { name: 'AWS (EC2, S3, RDS, CloudWatch)', cat: 'cloud' },
+      { name: 'Docker', cat: 'cloud' },
+      { name: 'Kubernetes (Foundational)', cat: 'cloud' },
+      { name: 'Linux (Ubuntu / RHEL)', cat: 'cloud' },
+      { name: 'Hyperledger Fabric', cat: 'cloud' },
+      { name: 'GitHub Actions CI/CD', cat: 'cloud' },
+      { name: 'LLM API Integration', cat: 'ai' },
+      { name: 'Tesseract & PaddleOCR', cat: 'ai' },
+      { name: 'SpaCy NER', cat: 'ai' },
+      { name: 'Pandas & NumPy', cat: 'ai' },
+      { name: 'Cursor / Claude Code / Copilot', cat: 'ai' }
+    ];
+
+    // ========================================================================
+    // 4. HYBRID AUDIENCE MODE SWITCHER
+    // ========================================================================
+    function setAudienceMode(mode) {
+      triggerHaptic('light');
+      const recBtn = document.getElementById('modeRecruiterBtn');
+      const cliBtn = document.getElementById('modeClientBtn');
+      const bannerText = document.getElementById('audienceBannerText');
+      const heroPrimaryCta = document.getElementById('heroPrimaryCta');
+      const heroSecondaryCta = document.getElementById('heroSecondaryCta');
+      const expSection = document.getElementById('experience');
+      const srvSection = document.getElementById('services');
+
+      const activeClasses = ['bg-skyAccent/15', 'text-skyAccent', 'border-skyAccent/30'];
+      const inactiveClasses = ['text-textMuted', 'border-transparent'];
+
+      if (mode === 'recruiter') {
+        recBtn.classList.add(...activeClasses);
+        recBtn.classList.remove(...inactiveClasses);
+        cliBtn.classList.remove(...activeClasses);
+        cliBtn.classList.add(...inactiveClasses);
+
+        bannerText.textContent = 'Open to Senior / SDE-2 Backend & Full-Stack Roles (Remote / Hybrid / Relocation)';
+        heroPrimaryCta.textContent = 'Message on Telegram';
+        heroSecondaryCta.setAttribute('href', '#experience');
+        heroSecondaryCta.querySelector('span').textContent = 'View Experience';
+
+        expSection.classList.add('audience-highlight');
+        srvSection.classList.remove('audience-highlight');
+        setTimeout(() => expSection.classList.remove('audience-highlight'), 1800);
+      } else {
+        cliBtn.classList.add(...activeClasses);
+        cliBtn.classList.remove(...inactiveClasses);
+        recBtn.classList.remove(...activeClasses);
+        recBtn.classList.add(...inactiveClasses);
+
+        bannerText.textContent = 'Available for Freelance & Consulting — Distributed Backends, SaaS MVPs & AI Workflows';
+        heroPrimaryCta.textContent = 'Start a Project on Telegram';
+        heroSecondaryCta.setAttribute('href', '#services');
+        heroSecondaryCta.querySelector('span').textContent = 'Explore Services';
+
+        srvSection.classList.add('audience-highlight');
+        expSection.classList.remove('audience-highlight');
+        setTimeout(() => srvSection.classList.remove('audience-highlight'), 1800);
+      }
+    }
+
+    // ========================================================================
+    // 5. INTERACTIVE LIVE TERMINAL
+    // ========================================================================
+    const terminalOutput = document.getElementById('terminalOutput');
+    const terminalForm = document.getElementById('terminalForm');
+    const terminalInput = document.getElementById('terminalInput');
+
+    const TERMINAL_COMMANDS = {
+      help: [
+        { text: 'Available commands:', cls: 'text-skyAccent font-semibold' },
+        { text: '  whoami    - Engineer profile & focus', cls: 'text-zinc-300' },
+        { text: '  metrics   - Key production impact stats', cls: 'text-zinc-300' },
+        { text: '  projects  - Featured systems & products', cls: 'text-zinc-300' },
+        { text: '  stack     - Core languages & cloud stack', cls: 'text-zinc-300' },
+        { text: '  services  - Freelance & consulting scope', cls: 'text-zinc-300' },
+        { text: '  contact   - Email, GitHub, LinkedIn & Telegram', cls: 'text-zinc-300' },
+        { text: '  clear     - Clear terminal buffer', cls: 'text-zinc-300' }
+      ],
+      whoami: [
+        { text: 'Sk Md Mobinul Islam', cls: 'text-skyAccent font-bold' },
+        { text: 'Role: Software Engineer (Backend, Distributed Systems & Full-Stack)', cls: 'text-zinc-300' },
+        { text: 'Loc : Kolkata, West Bengal, India (Remote / Hybrid / Relocation)', cls: 'text-zinc-400' },
+        { text: 'Edu : B.Tech CSE — Sister Nivedita University (CGPA 8.48/10)', cls: 'text-zinc-400' }
+      ],
+      metrics: [
+        { text: '[OK] 3+ Years Production Software Engineering', cls: 'text-emeraldAccent' },
+        { text: '[OK] ~20% Throughput Boost (CQRS + RabbitMQ Migration)', cls: 'text-emeraldAccent' },
+        { text: '[OK] >2m -> <1s Batch Turnaround via Async Workers', cls: 'text-emeraldAccent' },
+        { text: '[OK] 99.95% Uptime Sustained on AWS & Docker', cls: 'text-emeraldAccent' },
+        { text: '[OK] ~25% Faster React/Next.js UI Rendering | 500+ DSA Solved', cls: 'text-skyAccent' }
+      ],
+      projects: [
+        { text: '1. CertCheck          - Multi-tenant B2B SaaS (Go, NestJS, CQRS, RabbitMQ)', cls: 'text-skyAccent' },
+        { text: '2. TubeNXT            - Tata Steel industrial traceability (Go, PostgreSQL)', cls: 'text-zinc-300' },
+        { text: '3. E-KYC & VKYC       - Real-time identity verification (LiveKit, OCR/NER)', cls: 'text-zinc-300' },
+        { text: '4. BondVue            - NSE/BSE fixed-income bond platform (Node.js, ACID)', cls: 'text-zinc-300' },
+        { text: '5. Ingredient Safety  - AI/LLM health evaluation API (FastAPI, Redis, AWS)', cls: 'text-emeraldAccent' }
+      ],
+      stack: [
+        { text: 'Langs  : Go, TypeScript, JavaScript, Python, C++, Core Java, SQL', cls: 'text-zinc-300' },
+        { text: 'Backend: NestJS, Express, Gin, FastAPI, RabbitMQ, CQRS, WebSockets', cls: 'text-zinc-300' },
+        { text: 'Data   : PostgreSQL (ACID), MongoDB, Redis, Hyperledger Fabric', cls: 'text-zinc-300' },
+        { text: 'Cloud  : AWS (EC2/S3/RDS/CloudWatch), Docker, Linux, CI/CD', cls: 'text-skyAccent' }
+      ],
+      services: [
+        { text: '1. Backend & Distributed Systems (Go / Node.js / PostgreSQL)', cls: 'text-zinc-300' },
+        { text: '2. 0 -> 1 Full-Stack SaaS & MVPs (React / Next.js)', cls: 'text-zinc-300' },
+        { text: '3. AI & Automation Workflows (LLM APIs, OCR/NER, FastAPI)', cls: 'text-zinc-300' },
+        { text: '4. Cloud & DevOps Infrastructure (Docker, AWS, CI/CD)', cls: 'text-emeraldAccent' }
+      ],
+      contact: [
+        { text: 'Email   : skmdmobinulislam@gmail.com', cls: 'text-skyAccent' },
+        { text: 'GitHub  : github.com/Mobinul-Sekh', cls: 'text-zinc-300' },
+        { text: 'LinkedIn: linkedin.com/in/sk-md-mobinul-islam-97918419a', cls: 'text-zinc-300' },
+        { text: 'Telegram: Click any "Telegram" button to message directly.', cls: 'text-emeraldAccent' }
+      ]
+    };
+
+    function runTerminalCmd(rawCmd) {
+      triggerHaptic('light');
+      const cmd = rawCmd.trim().toLowerCase();
+      if (!cmd) return;
+
+      if (cmd === 'clear') {
+        terminalOutput.innerHTML = '<div class="text-textMuted">Buffer cleared. Type <span class="text-skyAccent">help</span> for commands.</div>';
+        return;
+      }
+
+      const cmdLine = document.createElement('div');
+      cmdLine.innerHTML = `<span class="text-emeraldAccent">mobinul@cloud-prod:~$</span> <span class="text-textPrimary">${escapeHtml(cmd)}</span>`;
+      terminalOutput.appendChild(cmdLine);
+
+      const response = TERMINAL_COMMANDS[cmd];
+      if (response) {
+        response.forEach((line, idx) => {
+          setTimeout(() => {
+            const el = document.createElement('div');
+            el.className = line.cls;
+            el.textContent = line.text;
+            terminalOutput.appendChild(el);
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+          }, idx * 45);
+        });
+      } else {
+        const err = document.createElement('div');
+        err.className = 'text-red-400';
+        err.textContent = `bash: ${cmd}: command not found. Type 'help' to see available commands.`;
+        terminalOutput.appendChild(err);
+      }
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTerminalCmd(terminalInput.value);
+      terminalInput.value = '';
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // ========================================================================
+    // 6. RENDER PROJECTS & FILTERING + MODAL
+    // ========================================================================
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      const filtered = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(p => `
+        <article onclick="openProjectModal('${p.id}')" class="spotlight-card p-6 cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-skyAccent/10 text-skyAccent border border-skyAccent/25">${p.categoryLabel}</span>
+              <span class="font-mono text-[11px] text-textMuted">${p.timeline}</span>
+            </div>
+            <h3 class="text-lg font-bold text-textPrimary group-hover:text-skyAccent transition-colors flex items-center justify-between gap-2">
+              <span>${p.title}</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-textMuted group-hover:text-skyAccent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"></i>
+            </h3>
+            <p class="text-sm text-textMuted mt-2 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderSubtle/70 flex flex-wrap gap-1.5">
+            ${p.stack.slice(0, 5).map(tech => `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-obsidian border border-borderSubtle text-zinc-300">${tech}</span>`).join('')}
+            ${p.stack.length > 5 ? `<span class="font-mono text-[11px] px-2 py-0.5 rounded bg-obsidian border border-borderSubtle text-textMuted">+${p.stack.length - 5}</span>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+      attachSpotlightListeners();
+    }
+
+    function filterProjects(category) {
+      triggerHaptic('light');
+      document.querySelectorAll('.project-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === category;
+        btn.className = isActive
+          ? 'project-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-skyAccent/15 text-skyAccent border border-skyAccent/40 transition-all'
+          : 'project-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all';
+      });
+      renderProjects(category);
+    }
+
+    function openProjectModal(projectId) {
+      triggerHaptic('light');
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modalTitle').textContent = project.title;
+      document.getElementById('modalCategory').textContent = project.categoryLabel;
+      document.getElementById('modalTimeline').textContent = project.timeline;
+      document.getElementById('modalSummary').textContent = project.summary;
+      document.getElementById('modalHighlights').innerHTML = project.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('modalStack').innerHTML = project.stack.map(t => `<span class="font-mono text-xs px-2.5 py-1 rounded-md bg-obsidian border border-borderSubtle text-zinc-200">${t}</span>`).join('');
+
+      const liveBtn = document.getElementById('modalLiveLink');
+      if (project.liveUrl) {
+        liveBtn.href = project.liveUrl;
+        liveBtn.classList.remove('hidden');
+      } else {
+        liveBtn.classList.add('hidden');
+      }
+
+      document.getElementById('projectModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'projectModal') closeProjectModal();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // ========================================================================
+    // 7. INTERACTIVE TECH STACK MATRIX
+    // ========================================================================
+    function renderStack(filter = 'all') {
+      const container = document.getElementById('stackMatrix');
+      const items = filter === 'all' ? TECH_STACK : TECH_STACK.filter(s => s.cat === filter);
+      container.innerHTML = items.map(s => `
+        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-borderSubtle hover:border-skyAccent/50 hover:text-skyAccent font-mono text-xs text-zinc-200 transition-all cursor-default">
+          ${s.name}
+        </span>
+      `).join('');
+    }
+
+    function filterStack(cat) {
+      triggerHaptic('light');
+      document.querySelectorAll('.stack-filter-btn').forEach(btn => {
+        const isActive = btn.dataset.stack === cat;
+        btn.className = isActive
+          ? 'stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-skyAccent/15 text-skyAccent border border-skyAccent/40 transition-all'
+          : 'stack-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-surface text-textMuted border border-borderSubtle hover:text-textPrimary transition-all';
+      });
+      renderStack(cat);
+    }
+
+    // ========================================================================
+    // 8. COPY EMAIL (IFRAME-SAFE) & TOAST
+    // ========================================================================
+    function copyEmail() {
+      triggerHaptic('medium');
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = CONTACT_EMAIL;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(`Copied: ${CONTACT_EMAIL}`);
+      } catch (e) {
+        showToast(CONTACT_EMAIL);
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // ========================================================================
+    // 9. LINEAR-STYLE CURSOR SPOTLIGHT GLOW
+    // ========================================================================
+    function attachSpotlightListeners() {
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.onmousemove = (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        };
+      });
+    }
+
+    // ========================================================================
+    // 10. SCROLL REVEAL & COUNT-UP METRICS
+    // ========================================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'metrics') {
+            animateCounters();
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    let countersAnimated = false;
+    function animateCounters() {
+      if (countersAnimated) return;
+      countersAnimated = true;
+      document.querySelectorAll('.count-up').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = (target * eased).toFixed(decimals);
+          el.textContent = `${prefix}${val}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ========================================================================
+    // 11. INTERACTIVE DISTRIBUTED-NODES HTML5 CANVAS BACKGROUND
+    // ========================================================================
+    function initNetworkCanvas() {
+      const canvas = document.getElementById('networkCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, nodes = [];
+      const mouse = { x: null, y: null, radius: 140 };
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(Math.floor((width * height) / 24000), 65);
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.6 + 1
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseout', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+
+          // Subtle cursor attraction
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - n.x;
+            const dy = mouse.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius && dist > 1) {
+              n.x += (dx / dist) * 0.4;
+              n.y += (dy / dist) * 0.4;
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 130) * 0.18})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      draw();
+    }
+
+    // ========================================================================
+    // 12. BOOTSTRAP ON LOAD
+    // ========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderProjects('all');
+      renderStack('all');
+      lucide.createIcons();
+      attachSpotlightListeners();
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      initNetworkCanvas();
+    });
+  </script>
+</body>
+</html>
